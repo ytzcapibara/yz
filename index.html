@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nuestros recuerdos</title>
+<style>
+  body, html {
+    margin:0;
+    padding:0;
+    font-family:'Montserrat', sans-serif;
+    scroll-behavior: smooth;
+    overflow-x:hidden;
+    background:#ffd7e6;
+  }
+
+  /* Frase inicial con corazón */
+  .welcome {
+    position:fixed;
+    inset:0;
+    background: linear-gradient(160deg,#ffd7e6,#d7f0ff);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    font-family:'Dancing Script', cursive;
+    font-size:36px;
+    color:#6b2233;
+    z-index:999;
+    animation: fadeOut 1s ease 3s forwards;
+  }
+  .welcome span {
+    display:inline-block;
+    font-size:50px;
+    margin-top:15px;
+    color:#ff4b6e;
+  }
+  @keyframes fadeOut {
+    to {opacity:0; visibility:hidden;}
+  }
+
+  /* Secciones verticales */
+  .section {
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    color:#fff;
+    font-size:32px;
+    font-weight:bold;
+    text-align:center;
+    background-size:cover;
+    background-position:center;
+    cursor:pointer;
+    position:relative;
+    transition: background 0.3s;
+  }
+  .section img {
+    width:100px;
+    height:100px;
+    object-fit:contain;
+    margin-top:20px;
+  }
+  /* Overlay oscuro */
+  .section::before {
+    content:'';
+    position:absolute;
+    inset:0;
+    background:rgba(0,0,0,0.3);
+  }
+  .section h2, .section img {
+    position:relative;
+    z-index:1;
+  }
+
+  /* Colores */
+  #textos {background:#6b2233;}
+  #galeria {background:#4b2a36;}
+  #regalos {background:#ff6f91;}
+
+  /* Contenido desplegable */
+  .content-section {
+    display:none;
+    padding:20px;
+    background:#fff;
+    color:#333;
+    font-size:18px;
+    max-width:800px;
+    margin:0 auto 50px auto;
+    border-radius:15px;
+    box-shadow:0 6px 18px rgba(0,0,0,0.2);
+  }
+
+  /* Poemas dentro de contenido */
+  .poem {
+    font-family:'Dancing Script', cursive;
+    font-size:20px;
+    margin-bottom:20px;
+    color:#4b2a36;
+  }
+
+  /* Galería */
+  .gallery {
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    justify-content:center;
+  }
+  .gallery img {
+    width:150px;
+    height:150px;
+    object-fit:cover;
+    border-radius:10px;
+  }
+
+  /* Regalos */
+  .gift {
+    margin-bottom:15px;
+  }
+</style>
+</head>
+<body>
+
+<div class="welcome">
+  Nuestros recuerdos en un solo lugar
+  <span>❤</span>
+</div>
+
+<!-- Secciones -->
+<section id="textos" class="section">
+  <h2>Textos / Poemas</h2>
+  <img src="libro.png" alt="Libro">
+</section>
+<div id="textosContent" class="content-section">
+  <div class="poem">
+    En tus ojos me pierdo,<br>
+    y encuentro la razón de mi verso.<br>
+    — Tu poeta
+  </div>
+  <div class="poem">
+    Guardo en un bolsillo la promesa<br>
+    de cada beso que aún no te di.<br>
+    — Noche de enero
+  </div>
+</div>
+
+<section id="galeria" class="section">
+  <h2>Galería</h2>
+  <img src="foto.png" alt="Foto">
+</section>
+<div id="galeriaContent" class="content-section">
+  <div class="gallery">
+    <img src="photo1.jpg" alt="Foto 1">
+    <img src="photo2.jpg" alt="Foto 2">
+    <img src="photo3.jpg" alt="Foto 3">
+  </div>
+</div>
+
+<section id="regalos" class="section">
+  <h2>Regalos</h2>
+  <img src="regalo.png" alt="Regalo">
+</section>
+<div id="regalosContent" class="content-section">
+  <div class="gift">Anillo sorpresa — Fecha: 14 Feb 2024</div>
+  <div class="gift">Carta escondida en su libro favorito</div>
+</div>
+
+<script>
+  // Ocultar frase inicial
+  setTimeout(()=>{ document.querySelector('.welcome').style.display='none'; },3000);
+
+  // Mostrar contenido al hacer clic en sección
+  const sections = ['textos','galeria','regalos'];
+  sections.forEach(id=>{
+    const sec = document.getElementById(id);
+    const content = document.getElementById(id+'Content');
+    sec.addEventListener('click', ()=>{
+      if(content.style.display==='block'){
+        content.style.display='none';
+      } else {
+        content.style.display='block';
+        content.scrollIntoView({behavior:'smooth'});
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
